@@ -77,6 +77,12 @@
   document.addEventListener('scroll', onScroll, { capture: true, passive: true });
   addEventListener('resize', onScroll);
 
+  /* mobile menu: opens under the bar, closes on a pick */
+  var menuBtn = $('#menu-btn');
+  function menu(open) { bar.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); }
+  menuBtn.addEventListener('click', function () { menu(!bar.classList.contains('open')); });
+  $$('.nav a, .nav button').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+
   /* university filters (logic from the client draft) */
   var list = $('#unis'), more = $('#uni-more'), empty = $('#uni-empty'), result = $('#uni-count');
   var state = { city: 'all', profile: 'all' };

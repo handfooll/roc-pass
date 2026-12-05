@@ -101,8 +101,8 @@ ${zh && u.zh ? `<h3 lang="zh-CN">${escRaw(u.zh)}</h3>\n<p class="sub" lang="ru">
 <header class="bar" id="bar">
 <div class="wrap bar-in">
 <a class="logo" href="#top" aria-label="俄罗斯教育中心 ${escRaw(t.brand_en)}"><img class="mark" src="${b}img/r.webp" width="36" height="40" alt=""><span class="words"><b>俄罗斯教育中心</b><span>${escRaw(t.brand_en)}</span></span></a>
-<nav class="nav" aria-label="${ui.nav}">${t.nav.map(([h, l]) => h === 'partner' ? partnerBtn('navlink') : `<a class="navlink" href="${escRaw(h)}">${esc(l)}</a>`).join('')}</nav>
-${langLink}<button type="button" class="btn sm" data-open="">${esc(t.cta_header)}</button>
+<nav class="nav" id="nav" aria-label="${ui.nav}">${t.nav.map(([h, l]) => h === 'partner' ? partnerBtn('navlink') : `<a class="navlink" href="${escRaw(h)}">${esc(l)}</a>`).join('')}</nav>
+${langLink}<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">${zh ? '菜单' : 'Меню'}</button><button type="button" class="btn sm" data-open="">${esc(t.cta_header)}</button>
 </div>
 </header>
 
@@ -112,7 +112,7 @@ ${langLink}<button type="button" class="btn sm" data-open="">${esc(t.cta_header)
 <div class="wrap hero-in">
 <div class="hero-copy">
 <p class="eyebrow">${zh ? `俄罗斯教育中心 <span lang="ru">Российский образовательный центр</span>` : `${esc(t.brand_sub)} <span lang="zh-CN">俄罗斯教育中心</span>`}</p>
-<h1>${esc(t.hero_h1)}</h1>
+<h1>${zh && t.hero_h1.includes('与') ? t.hero_h1.split(/(?<=与)/).map(s => `<span class="nb">${escRaw(s)}</span>`).join('<wbr>') : esc(t.hero_h1)}</h1>
 <p class="lead">${esc(t.hero_sub)}</p>
 <div class="hero-cta">
 <button type="button" class="btn lg" data-open="">${esc(t.hero_cta)}${arrow}</button>
@@ -121,8 +121,7 @@ ${langLink}<button type="button" class="btn sm" data-open="">${esc(t.cta_header)
 </div>
 <div class="hero-art" aria-hidden="true">
 <svg class="field" viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" focusable="false">
-${flower(330, 70, 26)}${leaf(300, 120, 140, 1.4)}${leaf(352, 110, 30, 1.1)}${flower(60, 380, 30, 'red')}${leaf(96, 352, -30, 1.5)}${leaf(40, 330, -110, 1.2)}
-${flower(350, 400, 14)}${flower(40, 60, 12, 'red')}${flower(210, 440, 10)}${leaf(250, 430, -20)}
+${flower(342, 62, 16)}${leaf(322, 92, 140)}${flower(58, 392, 18, 'red')}${leaf(80, 372, -30)}${flower(360, 412, 9)}
 </svg>
 <div class="book">
 <div class="doc">
@@ -224,7 +223,7 @@ ${partners.length && t.partners_h ? `<section class="sec partners" id="partners"
 <div class="contact-copy rv">
 <h2 id="form-h">${esc(t.form_h)}</h2>
 <p class="fsub">${esc(t.form_sub)}</p>
-<ul class="assure">${t.why.slice(1).map(w => `<li>${check}<span>${esc(w)}</span></li>`).join('')}</ul>
+<dl class="where"><div><dt>${zh ? '合作单位' : 'Партнёр'}</dt><dd>${esc(t.company.replace(/^[^：:]+[：:]\s*/, ''))}</dd></div><div><dt>${zh ? '地址' : 'Адрес'}</dt><dd>${esc(t.address.replace(/^[^：:]+[：:]\s*/, ''))}</dd></div></dl>
 <div class="seal">${roundStamp('XIAMEN · 厦门 · СЯМЭНЬ · XIAMEN · 厦门 · СЯМЭНЬ · ', ui.done, 'red', -10)}</div>
 </div>
 <div class="formbox rv" id="formbox">
